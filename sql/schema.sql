@@ -10,8 +10,6 @@ CREATE TABLE categories (
     date_creation DATE NOT NULL DEFAULT (CURRENT_DATE)
 );
 
-INSERT INTO categories (nom, description) VALUES
-('Base de données', 'Modélisation et requêtes SQL');
 
 SELECT * FROM categories;
 
@@ -44,15 +42,15 @@ CREATE TABLE users (
     date_creation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE lessons (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    course_id INT NOT NULL,
-    titre VARCHAR(150) NOT NULL,
-    position INT NOT NULL CHECK (position > 0),
-    duree_minutes INT NOT NULL CHECK (duree_minutes > 0),
-    UNIQUE (course_id, position),
-    FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
-);
+-- CREATE TABLE lessons (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     course_id INT NOT NULL,
+--     titre VARCHAR(150) NOT NULL,
+--     position INT NOT NULL CHECK (position > 0),
+--     duree_minutes INT NOT NULL CHECK (duree_minutes > 0),
+--     UNIQUE (course_id, position),
+--     FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+-- );
 
 CREATE TABLE enrollments (
     id INT AUTO_INCREMENT PRIMARY KEY,
